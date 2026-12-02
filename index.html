@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Happy Birthday Nikku ❤️ — From Rahul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app" class="stage">
+    <canvas id="scene-canvas" aria-label="3D particle birthday gift for Nikku"></canvas>
+
+    <!-- Delicate top birthday dedication revealed after the portrait forms -->
+    <header id="birthday-header" class="birthday-header hidden" aria-hidden="true">
+      <div class="birthday-badge">
+        <span class="badge-sparkle" aria-hidden="true">✦</span>
+        <span>For Nikku, With Love</span>
+        <span class="badge-sparkle" aria-hidden="true">✦</span>
+      </div>
+      <p class="birthday-subtitle">Every light in this sky came together just for you</p>
+    </header>
+
+    <!-- Subtle loading veil while assets/nikku.jpg is decoded & sampled -->
+    <div id="loading-overlay" class="overlay overlay--loading" aria-live="polite">
+      <div class="loader-orbit" aria-hidden="true">
+        <div class="loader-ring"></div>
+        <span class="loader-heart">♥</span>
+      </div>
+      <p class="loader-text">Gathering stardust for Nikku…</p>
+    </div>
+
+    <!-- Error notice shown only if assets/nikku.jpg cannot be read (e.g. opened via file://) -->
+    <div id="error-overlay" class="overlay overlay--modal hidden" role="alert">
+      <div class="modal-card">
+        <div class="modal-glow" aria-hidden="true"></div>
+        <h1 class="modal-title">Happy Birthday, Nikku ❤️</h1>
+        <p id="error-message" class="modal-desc">
+          Could not read <code>assets/nikku.jpg</code>. Please open this page through a local web server (e.g. <code>npx serve</code> or VS Code Live Server).
+        </p>
+      </div>
+    </div>
+
+    <!-- Romantic Birthday Love Letter Modal from Rahul -->
+    <div id="note-modal" class="overlay overlay--note hidden" role="dialog" aria-modal="true" aria-labelledby="note-title">
+      <article class="note-card">
+        <div class="modal-glow" aria-hidden="true"></div>
+        <div class="note-crest" aria-hidden="true">♥</div>
+        <p class="note-kicker">A Birthday Wish</p>
+        <h2 id="note-title" class="note-title">Dearest Nikku,</h2>
+        <p class="note-body">
+          Happy Birthday to the brightest light in my universe. Just like these thousands of tiny lights coming together to form your smile, every moment with you makes my whole world shine. May your year ahead be filled with endless laughter, warmth, and magic.
+        </p>
+        <p class="note-signoff">Forever yours, <span>Rahul ❤️</span></p>
+        <button id="btn-close-note" class="btn btn--primary" type="button">
+          Back to the Lights
+        </button>
+      </article>
+    </div>
+
+    <!-- Subtle prompt shown only if browser blocks autoplay until first tap -->
+    <button id="music-prompt" class="music-prompt hidden" type="button" aria-label="Tap to play music">
+      <span class="music-dot" aria-hidden="true">♪</span>
+      <span>Tap anywhere for music</span>
+    </button>
+
+    <!-- Minimal floating birthday controls revealed once the portrait forms -->
+    <nav id="controls-bar" class="controls-bar hidden" aria-label="Experience controls">
+      <button id="btn-replay" class="control-pill" type="button" title="Replay Sphere to Portrait Transformation">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span>Replay</span>
+      </button>
+
+      <button id="btn-scatter" class="control-pill" type="button" title="Scatter and Reform Portrait">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="2" />
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" />
+        </svg>
+        <span id="btn-scatter-label">Scatter</span>
+      </button>
+
+      <button id="btn-note" class="control-pill control-pill--love" type="button" title="Read Rahul's Birthday Note">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" />
+        </svg>
+        <span>Birthday Note</span>
+      </button>
+    </nav>
+
+    <div id="interaction-hint" class="interaction-hint hidden" aria-hidden="true">
+      Touch or move across her portrait · Tap Scatter to disperse
+    </div>
+
+    <audio id="bg-music" preload="auto" autoplay src="Ed%20Sheeran%20-%20Perfect.mp3"></audio>
+  </main>
+
+  <script defer src="js/three.min.js"></script>
+  <script defer src="js/portrait.js"></script>
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/interaction.js"></script>
+  <script defer src="js/animation.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>
